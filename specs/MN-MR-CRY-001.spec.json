@@ -1,0 +1,50 @@
+{
+ "catalog_id": "MN-MR-CRY-001",
+ "name": "Bollinger band reversion, ETH",
+ "rules": {
+  "title": "Bollinger band reversion, ETH",
+  "family": "mean_reversion",
+  "asset": "spot_ETHUSDT"
+ },
+ "params": {
+  "window": 20,
+  "k": 2.0,
+  "grid_checked": {
+   "window": [
+    20,
+    40
+   ],
+   "k": [
+    1.5,
+    2.0,
+    2.5
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-CRY-001/strategy.py",
+  "sha256": "e1181be112769070fd1436f7128d9521ef75f3719cb3322aaa64113d760ee298",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-CRY-001",
+  "lab_name": "bollinger_mr_eth",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

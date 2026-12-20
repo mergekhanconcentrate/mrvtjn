@@ -1,0 +1,70 @@
+{
+ "catalog_id": "MN-CAR-CRY-001",
+ "name": "Funding carry: long spot / short perpetual basket",
+ "rules": {
+  "title": "Funding carry: long spot / short perpetual basket",
+  "family": "carry",
+  "data": {
+   "spot": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT"
+   ],
+   "perp": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT"
+   ],
+   "fund": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT"
+   ]
+  }
+ },
+ "params": {
+  "lookback": 7,
+  "threshold": 0.0002,
+  "grid_checked": {
+   "lookback": [
+    3,
+    7,
+    14
+   ],
+   "threshold": [
+    0.0001,
+    0.0002,
+    0.0004
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-CAR-CRY-001/strategy.py",
+  "sha256": "c8c3d3114684f09a8dfc2a812048d7a897f71e96c4d5ef715f6f5dc626907d3b",
+  "license": "MIT",
+  "interfaces": [
+   "returns"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-CAR-CRY-001",
+  "lab_name": "funding_carry_basket",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

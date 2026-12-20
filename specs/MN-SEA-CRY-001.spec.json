@@ -1,0 +1,51 @@
+{
+ "catalog_id": "MN-SEA-CRY-001",
+ "name": "Turn-of-month seasonality, BTC",
+ "rules": {
+  "title": "Turn-of-month seasonality, BTC",
+  "family": "seasonality",
+  "asset": "spot_BTCUSDT"
+ },
+ "params": {
+  "first": 28,
+  "last": 3,
+  "grid_checked": {
+   "first": [
+    27,
+    28,
+    29
+   ],
+   "last": [
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-SEA-CRY-001/strategy.py",
+  "sha256": "b5172ce86c0e2f9076806015ee3e60b7e1d4bd149b5cf322ca6ded1e9b792a1c",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-SEA-CRY-001",
+  "lab_name": "turn_of_month_btc",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

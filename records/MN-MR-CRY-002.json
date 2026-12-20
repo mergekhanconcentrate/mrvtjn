@@ -1,0 +1,84 @@
+{
+ "schema_version": "strategy-evaluation/1",
+ "catalog_id": "MN-MR-CRY-002",
+ "visibility": "public",
+ "taxonomy": {
+  "return_source": "mean reversion",
+  "signal": "short-term reversal (long-short)",
+  "structure": "basket",
+  "asset_class": "crypto",
+  "instrument": "spot",
+  "horizon": "days",
+  "rules_version": "catalog-rules/1"
+ },
+ "protocol": {
+  "preregistration_sha256": "0298fd679a72c3733922a7c69264ab06f0041b82a09f84e089c75a4380c9a2c5",
+  "data_manifest_sha256": "4716aa00d399808174cb451e20ef4464a768272d37bf696a4eff532440355576",
+  "spec_sha256": null,
+  "n_trials": 6881,
+  "splits": {
+   "discovery": "2017-08..2020-12",
+   "validation": "2021-01..2024-12",
+   "holdout": "2025-01.. (not opened)"
+  },
+  "holdout_opened": null
+ },
+ "evaluation": {
+  "verifier": "monte-neo",
+  "verifier_version": "0.57.1",
+  "arl_rules_version": "arl-rules/2",
+  "verdict": "REJECT",
+  "arl_level": 2,
+  "arl_depth": 0,
+  "certificate_id": "4f3a7316786e48ee",
+  "metrics": {
+   "validation_net_sharpe": -2.322,
+   "validation_net_sharpe_costs_x2": -2.924,
+   "validation_deflated_sharpe": 0.0,
+   "validation_max_drawdown": -0.911,
+   "validation_total_return": -0.906,
+   "validation_beta_btc": -0.024,
+   "validation_alpha_t_vs_btc": -4.56,
+   "btc_buy_and_hold_sharpe": 0.782,
+   "discovery_net_sharpe": -1.397,
+   "discovery_net_sharpe_costs_x2": -1.705,
+   "validation_by_year_net_sharpe": {
+    "2017": -0.66,
+    "2018": -1.5,
+    "2019": -1.99,
+    "2020": -2.02,
+    "2021": -2.8,
+    "2022": -2.52,
+    "2023": -1.92,
+    "2024": -2.22
+   }
+  },
+  "gate": {
+   "name": "Strategy Lab validation gate",
+   "criteria": "not REJECT, positive edge, positive net Sharpe also at doubled costs",
+   "passed": false
+  }
+ },
+ "outcome_summary": "Rejected by Monte-Neo (ARL 2): validation net Sharpe -2.32 (-2.92 at doubled costs, max drawdown 91 %) against 0.78 for BTC buy and hold; failed the lab validation gate. Backtest only, not a holdout or live result. Not investment advice.",
+ "notes": {
+  "planned_trials_at_preregistration": 83,
+  "preregistered_at": "2026-11-08T16:55:05.584394+00:00",
+  "validated_at": "2026-11-26T22:23:09+00:00",
+  "arl_provisional": true,
+  "arl_summary": "ARL 2/9 — not assessed beyond 2: it earns after costs (cost_margin (not run), cost_sensitivity (not run), market_impact (not run))",
+  "n_trials_basis": "6881: every variant the Strategy Lab tried in all rounds, screened search variants included (conservative)",
+  "data_note": "daily bars, fills at the next close, per-coin Binance fees + spread (VIP0), no funding on perpetual shorts, survivors-only universe",
+  "evaluated_code": "the published strategy.py differs from the evaluated file only in its docstring author line",
+  "reproduce": "uv run tools/reproduce.py MN-MR-CRY-002",
+  "book_certificate": {
+   "certificate_id": "75fdbc4938e6bf7b",
+   "verdict": "REJECT",
+   "arl_level": 2,
+   "deflated_sharpe": 0.0,
+   "signal_arl_level": 2,
+   "data": "discovery and validation together",
+   "note": "evaluation.arl_level comes from this book certificate (the traded positions); evaluation.verdict and evaluation.certificate_id come from the signal certificate"
+  }
+ },
+ "license": "CC-BY-4.0"
+}

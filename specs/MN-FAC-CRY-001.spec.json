@@ -1,0 +1,68 @@
+{
+ "catalog_id": "MN-FAC-CRY-001",
+ "name": "Betting against beta: long low-beta, short high-beta coins (BTC-hedged)",
+ "rules": {
+  "title": "Betting against beta: long low-beta, short high-beta coins (BTC-hedged)",
+  "family": "cross_section",
+  "universe": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "LTCUSDT",
+   "TRXUSDT",
+   "LINKUSDT",
+   "XLMUSDT",
+   "ETCUSDT",
+   "NEOUSDT",
+   "ATOMUSDT",
+   "DOGEUSDT",
+   "BCHUSDT",
+   "SOLUSDT",
+   "DOTUSDT",
+   "AVAXUSDT",
+   "UNIUSDT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 7,
+  "hedge_btc": true
+ },
+ "params": {
+  "beta_window": 90,
+  "horizon": 7,
+  "grid_checked": {
+   "beta_window": [
+    60,
+    90,
+    150
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-FAC-CRY-001/strategy.py",
+  "sha256": "f906b9845c2b8244629b14943dabee9acb843fc49c1919233bde9cf99fd097df",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-FAC-CRY-001",
+  "lab_name": "r3_bab_beta",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "catalog_id": "MN-FAC-CRY-002",
+ "name": "Lottery effect: short coins with the largest recent daily jump, long the rest (BTC-hedged)",
+ "rules": {
+  "title": "Lottery effect: short coins with the largest recent daily jump, long the rest (BTC-hedged)",
+  "family": "cross_section",
+  "universe": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "LTCUSDT",
+   "TRXUSDT",
+   "LINKUSDT",
+   "XLMUSDT",
+   "ETCUSDT",
+   "NEOUSDT",
+   "ATOMUSDT",
+   "DOGEUSDT",
+   "BCHUSDT",
+   "SOLUSDT",
+   "DOTUSDT",
+   "AVAXUSDT",
+   "UNIUSDT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 7,
+  "hedge_btc": true
+ },
+ "params": {
+  "window": 30,
+  "horizon": 7,
+  "grid_checked": {
+   "window": [
+    14,
+    30,
+    60
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-FAC-CRY-002/strategy.py",
+  "sha256": "a9eae43d8be4e01829d8e699ac5f025af2786bbde54fa95e52a9fcfd7af3175f",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-FAC-CRY-002",
+  "lab_name": "r3_max_lottery",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "catalog_id": "MN-CAR-CRY-002",
+ "name": "Funding carry v2: long spot / short perpetual, 12 coins, per-coin costs",
+ "rules": {
+  "title": "Funding carry v2: long spot / short perpetual, 12 coins, per-coin costs",
+  "family": "carry",
+  "data": {
+   "spot": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ],
+   "perp": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ],
+   "fund": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "BNBUSDT",
+    "SOLUSDT",
+    "XRPUSDT",
+    "ADAUSDT",
+    "LTCUSDT",
+    "LINKUSDT",
+    "DOGEUSDT",
+    "DOTUSDT",
+    "AVAXUSDT",
+    "ATOMUSDT"
+   ]
+  }
+ },
+ "params": {
+  "lookback": 14,
+  "threshold": 0.0002,
+  "grid_checked": {
+   "lookback": [
+    7,
+    14,
+    30
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-CAR-CRY-002/strategy.py",
+  "sha256": "107fcb070e3afc8cdd81a2f2f30f6314cc7cf8e4eef6feb58b1e8d28918a1a12",
+  "license": "MIT",
+  "interfaces": [
+   "returns"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-CAR-CRY-002",
+  "lab_name": "r2_carry_basket_v2",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

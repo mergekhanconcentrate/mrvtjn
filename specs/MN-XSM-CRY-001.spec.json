@@ -1,0 +1,68 @@
+{
+ "catalog_id": "MN-XSM-CRY-001",
+ "name": "Trend versus market: long-short on distance above SMA relative to BTC",
+ "rules": {
+  "title": "Trend versus market: long-short on distance above SMA relative to BTC",
+  "family": "market_neutral",
+  "universe": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "LTCUSDT",
+   "TRXUSDT",
+   "LINKUSDT",
+   "XLMUSDT",
+   "ETCUSDT",
+   "NEOUSDT",
+   "ATOMUSDT",
+   "DOGEUSDT",
+   "BCHUSDT",
+   "SOLUSDT",
+   "DOTUSDT",
+   "AVAXUSDT",
+   "UNIUSDT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 7,
+  "hedge_btc": true
+ },
+ "params": {
+  "sma": 100,
+  "horizon": 7,
+  "grid_checked": {
+   "sma": [
+    50,
+    100,
+    150
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-XSM-CRY-001/strategy.py",
+  "sha256": "923abc893ce0c761bdc8e0e5c30a20845174c83233401d0d5048d71eea748dd3",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-XSM-CRY-001",
+  "lab_name": "r2_relative_trend_neutral",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

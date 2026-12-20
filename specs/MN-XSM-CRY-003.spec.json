@@ -1,0 +1,69 @@
+{
+ "catalog_id": "MN-XSM-CRY-003",
+ "name": "Long-term reversal: fade the 180-day loser/winner skipping the last month (BTC-hedged)",
+ "rules": {
+  "title": "Long-term reversal: fade the 180-day loser/winner skipping the last month (BTC-hedged)",
+  "family": "cross_section",
+  "universe": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "LTCUSDT",
+   "TRXUSDT",
+   "LINKUSDT",
+   "XLMUSDT",
+   "ETCUSDT",
+   "NEOUSDT",
+   "ATOMUSDT",
+   "DOGEUSDT",
+   "BCHUSDT",
+   "SOLUSDT",
+   "DOTUSDT",
+   "AVAXUSDT",
+   "UNIUSDT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 14,
+  "hedge_btc": true
+ },
+ "params": {
+  "lookback": 180,
+  "skip": 30,
+  "horizon": 14,
+  "grid_checked": {
+   "lookback": [
+    120,
+    180,
+    270
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-XSM-CRY-003/strategy.py",
+  "sha256": "7b4e9028840c4f6231441599de9df60a660b7e1c2726c0073ef1af219d9a9851",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-XSM-CRY-003",
+  "lab_name": "r3_longterm_reversal",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

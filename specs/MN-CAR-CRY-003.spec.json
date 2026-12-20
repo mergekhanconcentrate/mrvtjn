@@ -1,0 +1,62 @@
+{
+ "catalog_id": "MN-CAR-CRY-003",
+ "name": "Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged)",
+ "rules": {
+  "title": "Funding crowding: short coins with the highest trailing perpetual funding, long the lowest (BTC-hedged)",
+  "family": "carry_signal",
+  "universe": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "SOLUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "LTCUSDT",
+   "LINKUSDT",
+   "DOGEUSDT",
+   "DOTUSDT",
+   "AVAXUSDT",
+   "ATOMUSDT"
+  ],
+  "portfolio": "long_short",
+  "horizon": 7,
+  "hedge_btc": true
+ },
+ "params": {
+  "lookback": 14,
+  "horizon": 7,
+  "grid_checked": {
+   "lookback": [
+    7,
+    14,
+    30
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-CAR-CRY-003/strategy.py",
+  "sha256": "47fe009c37739131b71de7ac94c0c718b5acb01fc0d94929828104b2d11946ba",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-CAR-CRY-003",
+  "lab_name": "r3_funding_crowding",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "catalog_id": "MN-XSM-CRY-032",
+ "name": "Cross-sectional momentum, 10 USDT spot coins",
+ "rules": {
+  "title": "Cross-sectional momentum, 10 USDT spot coins",
+  "family": "cross_section",
+  "universe": [
+   "BTCUSDT",
+   "ETHUSDT",
+   "BNBUSDT",
+   "SOLUSDT",
+   "XRPUSDT",
+   "ADAUSDT",
+   "LTCUSDT",
+   "LINKUSDT",
+   "DOGEUSDT",
+   "TRXUSDT"
+  ],
+  "horizon": 7
+ },
+ "params": {
+  "lookback": 60,
+  "skip": 1,
+  "horizon": 7,
+  "grid_checked": {
+   "lookback": [
+    30,
+    60,
+    90
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-XSM-CRY-032/strategy.py",
+  "sha256": "b58d76139942cb80fd18e18d3f720014716d818e57cb4605c8b68b2aac8f2c46",
+  "license": "MIT",
+  "interfaces": [
+   "scores"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-XSM-CRY-032",
+  "lab_name": "xs_momentum_spot",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

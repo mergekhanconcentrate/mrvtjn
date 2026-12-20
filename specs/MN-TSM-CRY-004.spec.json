@@ -1,0 +1,46 @@
+{
+ "catalog_id": "MN-TSM-CRY-004",
+ "name": "SMA trend filter, ETH",
+ "rules": {
+  "title": "SMA trend filter, ETH",
+  "family": "trend",
+  "asset": "spot_ETHUSDT"
+ },
+ "params": {
+  "window": 100,
+  "grid_checked": {
+   "window": [
+    50,
+    100,
+    150,
+    200
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-TSM-CRY-004/strategy.py",
+  "sha256": "53e72fac9895c921beb97c66aa6bc5bbb4770e4676d214b1e98e715dbe217175",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-TSM-CRY-004",
+  "lab_name": "sma_trend_eth",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}

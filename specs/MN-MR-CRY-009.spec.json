@@ -1,0 +1,52 @@
+{
+ "catalog_id": "MN-MR-CRY-009",
+ "name": "RSI(2) mean reversion in an uptrend, BTC",
+ "rules": {
+  "title": "RSI(2) mean reversion in an uptrend, BTC",
+  "family": "mean_reversion",
+  "asset": "spot_BTCUSDT"
+ },
+ "params": {
+  "rsi_len": 2,
+  "buy": 10,
+  "sell": 70,
+  "trend": 200,
+  "grid_checked": {
+   "buy": [
+    5,
+    10,
+    15
+   ],
+   "sell": [
+    60,
+    70
+   ]
+  }
+ },
+ "code": {
+  "path": "strategies/MN-MR-CRY-009/strategy.py",
+  "sha256": "019547c156e499cf7adbd34c309531f9b6c964fa4ad479abd7746be317df9058",
+  "license": "MIT",
+  "interfaces": [
+   "signal"
+  ]
+ },
+ "data": {
+  "source": "data.binance.vision monthly files (not republished)",
+  "end_used": "2024-12-31"
+ },
+ "costs": {
+  "commission_bps": 10,
+  "slippage_bps": 5,
+  "periods_per_year": 365
+ },
+ "reproduce": {
+  "command": "uv run tools/reproduce.py MN-MR-CRY-009",
+  "lab_name": "rsi2_mr_btc",
+  "n_trials": 6881
+ },
+ "deploy": {
+  "binance_spot_testnet": false,
+  "why": "perpetual or multi-leg strategy: not a spot testnet book"
+ }
+}
